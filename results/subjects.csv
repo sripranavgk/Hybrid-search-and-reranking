@@ -1,0 +1,151 @@
+name,code,file,start_page
+Mathematics for Computer Science,BCS301,2aimlsyll.pdf,1
+Digital Design and Computer Organization,BCS302,2aimlsyll.pdf,5
+OPERATING SYSTEMS,BCS303,2aimlsyll.pdf,9
+DATA STRUCTURES AND APPLICATIONS,BCS304,2aimlsyll.pdf,14
+DATA STRUCTURES LABORATORY,BCSL305,2aimlsyll.pdf,17
+Object Oriented Programming with JAVA,BCS306A,2aimlsyll.pdf,20
+Python Programming for Data Science,BDS306B,2aimlsyll.pdf,25
+Data Analytics with R,BDS306C,2aimlsyll.pdf,30
+Social Connect & Responsibility,BSCK307,2aimlsyll.pdf,35
+Data Analytics with Excel,BCS358A,2aimlsyll.pdf,39
+Ethics and Public Policy for AI,BAI358B,2aimlsyll.pdf,43
+Project Management with Git,BCS358C,2aimlsyll.pdf,45
+PHP Programming,BAI358D,2aimlsyll.pdf,49
+Analysis & Design of Algorithms,BCS401,2aimlsyll.pdf,53
+ARTIFICIAL INTELLIGENCE,BAD402,2aimlsyll.pdf,57
+DATABASE MANAGEMENT SYSTEM,BCS403,2aimlsyll.pdf,61
+Analysis & Design of Algorithms Lab,BCSL404,2aimlsyll.pdf,65
+DISCRETE MATHEMATICAL STRUCTURES,BCS405A,2aimlsyll.pdf,68
+METRIC SPACES,BAI405B,2aimlsyll.pdf,71
+OPTIMIZATION TECHNIQUE,BCS405C,2aimlsyll.pdf,74
+ALGORITHMIC GAME THEORY,BAI405D,2aimlsyll.pdf,78
+Scala,BDSL456A,2aimlsyll.pdf,81
+MongoDB,BDSL456B,2aimlsyll.pdf,84
+MERN,BDSL456C,2aimlsyll.pdf,87
+Julia,BDSL456D,2aimlsyll.pdf,90
+Software Engineering & Project Management,BCS501,3aimlsyll.pdf,1
+COMPUTER NETWORKS,BCS502,3aimlsyll.pdf,4
+THEORY OF COMPUTATION,BCS503,3aimlsyll.pdf,8
+DATA VISUALIZATION LAB,BAIL504,3aimlsyll.pdf,12
+COMPUTER VISION,BAI151A,3aimlsyll.pdf,16
+INFORMATION RETRIEVAL,BAI515B,3aimlsyll.pdf,19
+UNIX SYSTEM PROGRAMMING,BCS515C,3aimlsyll.pdf,22
+DISTRIBUTED SYSTEMS,BCS515D,3aimlsyll.pdf,26
+EXPLORATORY DATA ANALYSIS,BAI515E,3aimlsyll.pdf,29
+Environmental Studies and E-Waste Management,BCS508,3aimlsyll.pdf,32
+BIG DATA ANALYTICS,BAD601,6aidssyll.pdf,1
+MACHINE LEARNING,BCS602,6aidssyll.pdf,5
+Human-Centred AI,BAI613A,6aidssyll.pdf,9
+NATURAL LANGUAGE PROCESSING,BAD613B,6aidssyll.pdf,12
+Blockchain Technology,BCS613A,6aidssyll.pdf,16
+TIME SERIES ANALYSIS,BAI613D,6aidssyll.pdf,19
+INTRODUCTION TO DATA STRUCTURES,BCS654A,6aidssyll.pdf,23
+FUNDAMENTALS OF OPERATING SYSTEMS,BCS654B,6aidssyll.pdf,27
+MOBILE APPLICATION DEVELOPMENT,BIS654C,6aidssyll.pdf,31
+INTRODUCTION TO ARTIFICIAL INTELLIGENCE,BAI654D,6aidssyll.pdf,35
+Machine Learning lab,BCSL606,6aidssyll.pdf,38
+Mobile Application Development with Flutter,BCGL657A,6aidssyll.pdf,41
+UI/UX,BADL657B,6aidssyll.pdf,44
+Generative AI,BAIL657C,6aidssyll.pdf,47
+DEVOPS,BCSL657D,6aidssyll.pdf,50
+NATURAL LANGUAGE PROCESSING,BAI601,6aimlsyll.pdf,1
+MACHINE LEARNING,BAI602,6aimlsyll.pdf,6
+Human-Centred AI,BAI613A,6aimlsyll.pdf,10
+Cloud Computing & Security,BIS613D,6aimlsyll.pdf,13
+Blockchain Technology,BCS613A,6aimlsyll.pdf,17
+TIME SERIES ANALYSIS,BAI613D,6aimlsyll.pdf,20
+Mobile Application Development with Flutter,BCGL657A,6aimlsyll.pdf,24
+UI/UX,BADL657B,6aimlsyll.pdf,27
+Generative AI,BAIL657C,6aimlsyll.pdf,30
+INTRODUCTION TO ARTIFICIAL INTELLIGENCE,BAI654D,6aimlsyll.pdf,33
+Machine Learning lab,BAIL606,6aimlsyll.pdf,36
+INTRODUCTION TO DATA STRUCTURES,BCS654A,6aimlsyll.pdf,39
+FUNDAMENTALS OF OPERATING SYSTEMS,BCS654B,6aimlsyll.pdf,43
+MOBILE APPLICATION DEVELOPMENT,BIS654C,6aimlsyll.pdf,47
+DEVOPS,BCSL657D,6aimlsyll.pdf,51
+CLOUD COMPUTING,BCS601,6csesyll.pdf,1
+MACHINE LEARNING,BCS602,6csesyll.pdf,6
+Blockchain Technology,BCS613A,6csesyll.pdf,10
+COMPUTER VISION,BCS613B,6csesyll.pdf,13
+COMPILER DESIGN,BCS613C,6csesyll.pdf,16
+ADVANCED JAVA,BCS613D,6csesyll.pdf,20
+INTRODUCTION TO DATA STRUCTURES,BCS654A,6csesyll.pdf,23
+FUNDAMENTALS OF OPERATING SYSTEMS,BCS654B,6csesyll.pdf,27
+MOBILE APPLICATION DEVELOPMENT,BIS654C,6csesyll.pdf,31
+INTRODUCTION TO ARTIFICIAL INTELLIGENCE,BAI654D,6csesyll.pdf,35
+Machine Learning lab,BCSL606,6csesyll.pdf,38
+TOSCA – Automated Software testing,BIS657A,6csesyll.pdf,41
+Generative AI,BAIL657C,6csesyll.pdf,44
+DEVOPS,BCSL657D,6csesyll.pdf,47
+Embedded System Design,BEC601,6etscyll.pdf,1
+Microwave and Antenna Theory,BTE602,6etscyll.pdf,5
+Multimedia Communication,BCE613A,6etscyll.pdf,9
+Data Security,BEC613B,6etscyll.pdf,12
+Digital Image Processing,BEC613C,6etscyll.pdf,15
+FPGA Based System design Using Verilog,BEC613D,6etscyll.pdf,18
+Digital System Design using Verilog,BEC654A,6etscyll.pdf,22
+Consumer Electronics,BEC654B,6etscyll.pdf,25
+Electronic Communication Systems,BEC654C,6etscyll.pdf,28
+MICROCONTROLLER APPLICATIONS,BTE615D,6etscyll.pdf,32
+Microwave and Antenna Theory Lab,BTEL606,6etscyll.pdf,35
+FPGA Based System design Lab Using Verilog,BECL657A,6etscyll.pdf,38
+System Modelling using Simulink,BECL657B,6etscyll.pdf,41
+IoT (Internet of Things) Lab,BEC657C,6etscyll.pdf,44
+Python Programming for Machine Learning Applications,BEC657D,6etscyll.pdf,47
+Social Network Analysis,BAD714D,714aiml.pdf,1
+Business Analytics,BAD714B,714aiml.pdf,4
+DATA ENGINEERING AND MLOps,BAD714C,714aiml.pdf,7
+BIG DATA ANALYTICS,BCS714D,714aiml.pdf,11
+Introduction to DBMS,BCS755A,714aiml.pdf,14
+Introduction to Algorithms,BCS755B,714aiml.pdf,17
+SOFTWARE ENGINEERING,BCS755C,714aiml.pdf,21
+Deep Learning and Reinforcement Learning,BAI701,7aimlsyll.pdf,1
+Machine Learning II,BAI702,7aimlsyll.pdf,4
+DATA SECURITY AND PRIVACY,BAD703,7aimlsyll.pdf,8
+Internet of Things,BCS701,7csesyll.pdf,1
+PARALLEL COMPUTING,BCS702,7csesyll.pdf,5
+CRYPTOGRAPHY & NETWORK SECURITY,BCS703,7csesyll.pdf,9
+PRINCIPLES OF AI and ML,BUE701,7encsyll.pdf,1
+SystemVerilog,BUE702,7encsyll.pdf,5
+COMPUTER GRAPHICS AND IMAGE PROCESSING,BUE703,7encsyll.pdf,9
+Low Power VLSI Design,BUE714A,7encsyll.pdf,12
+RISK -V Processor,BUE714B,7encsyll.pdf,15
+CLOUD COMPUTING,BUE714C,7encsyll.pdf,17
+BIG DATA ANALYTICS,BUE714D,7encsyll.pdf,20
+Verilog HDL,BUE755A,7encsyll.pdf,23
+COMPUTER ORGANIZATION,BUE755B,7encsyll.pdf,26
+ARM MICROCONTROLLER,BUE755C,7encsyll.pdf,29
+OPERATIONAL AMPLIFIER,BUE755D,7encsyll.pdf,32
+Wireless and Cellular Communication,BTE701,7etssyll.pdf,1
+COMPUTER NETWORKS & PROTOCOLS,BEC702,7etssyll.pdf,6
+Optical Fiber Communication,BTE703,7etssyll.pdf,11
+5G Wireless Technology,BTE714A,7etssyll.pdf,15
+Computer and Network Security,BEC714B,7etssyll.pdf,18
+VLSI Design and Testing,BTE714C,7etssyll.pdf,21
+Radar Communication,BEC714D,7etssyll.pdf,25
+Satellite Communication Principles,BTE755A,7etssyll.pdf,28
+Automotive Engineering,BEC755B,7etssyll.pdf,32
+Embedded Systems Applications,BTE755C,7etssyll.pdf,38
+Sensors and Actuators,BEC755D,7etssyll.pdf,41
+ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING,22SAM13,aimlsyll.pdf,1
+CLOUD COMPUTING,22SAM14,aimlsyll.pdf,6
+BIG DATA ANALYTICS,22SAM15,aimlsyll.pdf,10
+Research Methodology and IPR,22RMI16,aimlsyll.pdf,14
+ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING LABORATORY,22SAML17,aimlsyll.pdf,19
+DATA AND WEB MINING,22SAM21,aimlsyll.pdf,22
+DEEP LEARNING,22SAM22,aimlsyll.pdf,27
+COMPUTER VISION,22SAM231,aimlsyll.pdf,31
+Artificial Intelligence in Cyber Security,22SAM232,aimlsyll.pdf,35
+PREDICTIVE ANALYSIS,22SAM233,aimlsyll.pdf,38
+CYBER SECURITY AND CYBER LAW,22SAM234,aimlsyll.pdf,42
+HUMAN COMPUTER INTERACTION,22SAM235,aimlsyll.pdf,46
+NATURAL LANGUAGE PROCESSING,22SAM241,aimlsyll.pdf,50
+PATTERN RECOGNITION,22SAM242,aimlsyll.pdf,54
+BLOCKCHAIN TECHNOLOGY,22SAM243,aimlsyll.pdf,57
+AGILE TECHNOLOGIES,22SAM244,aimlsyll.pdf,61
+VIRTUAL REALITY,22SAM245,aimlsyll.pdf,64
+DATA AND WEB MINING LABORATORY,22SAML26,aimlsyll.pdf,68
+INDIAN KNOWLEDGE SYSTEMS,BIKS609,BIKK609-Syllbus.pdf,1
+Digital System Design using Verilog,BEC654A,DSDV_Syllabus.pdf,1
+DATA SECURITY AND PRIVACY,BAD703,DSP_BAD_Syllabus.pdf,1

@@ -1,0 +1,22 @@
+# Secrets / environment
+.env
+.env.*
+*.key
+*.pem
+
+# Generated indexes and caches
+indexes/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
