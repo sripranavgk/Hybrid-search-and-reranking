@@ -1,0 +1,48 @@
+{
+  "setup": "vector",
+  "split": "dev",
+  "timestamp_utc": "2026-12-28T16:51:18.587677+00:00",
+  "seed": 42,
+  "top_k": 10,
+  "repeats": 3,
+  "warmup": 3,
+  "num_timed_runs": 60,
+  "chroma_dir": "C:\\Users\\gurum\\OneDrive\\Documents\\Hybrid_search\\indexes\\chroma",
+  "collection_name": "syllabus_chunks",
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "n": 20,
+  "hits_at_5": 17,
+  "recall_at_5": 0.85,
+  "mrr_at_10": 0.668056,
+  "zero_result_queries": 0,
+  "zero_result_rate": 0.0,
+  "latency_p50_ms": 34.303,
+  "latency_p95_ms": 46.195,
+  "latency_mean_ms": 36.346,
+  "by_type": {
+    "meaning": {
+      "n": 10,
+      "hits_at_5": 9,
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.625,
+      "zero_result_queries": 0,
+      "zero_result_rate": 0.0
+    },
+    "exact": {
+      "n": 6,
+      "hits_at_5": 4,
+      "recall_at_5": 0.666667,
+      "mrr_at_10": 0.62963,
+      "zero_result_queries": 0,
+      "zero_result_rate": 0.0
+    },
+    "rare": {
+      "n": 4,
+      "hits_at_5": 4,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.833333,
+      "zero_result_queries": 0,
+      "zero_result_rate": 0.0
+    }
+  }
+}

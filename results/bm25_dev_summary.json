@@ -1,0 +1,46 @@
+{
+  "setup": "bm25",
+  "split": "dev",
+  "timestamp_utc": "2026-12-28T16:50:28.697296+00:00",
+  "seed": 42,
+  "top_k": 10,
+  "repeats": 3,
+  "warmup": 3,
+  "num_timed_runs": 60,
+  "bm25_path": "C:\\Users\\gurum\\OneDrive\\Documents\\Hybrid_search\\indexes\\bm25.pkl",
+  "n": 20,
+  "hits_at_5": 18,
+  "recall_at_5": 0.9,
+  "mrr_at_10": 0.754167,
+  "zero_result_queries": 0,
+  "zero_result_rate": 0.0,
+  "latency_p50_ms": 6.609,
+  "latency_p95_ms": 10.872,
+  "latency_mean_ms": 7.227,
+  "by_type": {
+    "meaning": {
+      "n": 10,
+      "hits_at_5": 9,
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.608333,
+      "zero_result_queries": 0,
+      "zero_result_rate": 0.0
+    },
+    "exact": {
+      "n": 6,
+      "hits_at_5": 5,
+      "recall_at_5": 0.833333,
+      "mrr_at_10": 0.833333,
+      "zero_result_queries": 0,
+      "zero_result_rate": 0.0
+    },
+    "rare": {
+      "n": 4,
+      "hits_at_5": 4,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "zero_result_queries": 0,
+      "zero_result_rate": 0.0
+    }
+  }
+}
