@@ -36,14 +36,14 @@ the count that do.
 ```
 /plan Phase 2 of @PLAN.md. Draft data/questions.jsonl with 50 questions:
 25 paraphrased meaning questions, 15 with exact codes, IDs or names, 10 with rare terms.
-Fields: id, question, golds (a list of {doc, text}, where text is a short exact span
-from the source), type, split. Put 20 in dev and 30 in test, with each type in both.
-Spread them across documents. Verify every {doc, text} in golds appears in
-data/chunks.jsonl.
+Fields: id, question, golds (a list of {doc, code, text}, where code is the subject
+code or null for scheme documents, and text is a short exact span from the source),
+type, split. Put 20 in dev and 30 in test, with each type in both. Spread them across
+documents. Verify every {doc, code, text} in golds appears in data/chunks.jsonl.
 ```
 **You check all 50 by hand.** Rewrite meaning questions in your own words: generated
 questions copy the passage's wording, which unfairly favours BM25. A result counts as
-a hit if the chunk matches any entry in golds (i.e. chunk is from that entry's doc and
+a hit if the chunk matches any entry in golds (same doc, same subject code, and
 contains its text).
 
 If you already have about 50 questions, keep them and only add the missing fields.

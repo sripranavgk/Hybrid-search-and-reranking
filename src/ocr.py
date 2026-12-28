@@ -3,11 +3,32 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import tempfile
 from pathlib import Path
 
 import pymupdf
+
+_OCR_FIXES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bModule-I\b"), "Module-1"),
+    (re.compile(r"\b(RBT Level:\s*)LI\b"), r"\1L1"),
+    (re.compile(r"\bTextl\b"), "Text1"),
+    (re.compile(r"\b(\d+)-to-l\b"), r"\1-to-1"),
+    (re.compile(r"\b8\.201\b"), "8.2.1"),
+    (re.compile(r"\b803\.1\b"), "8.3.1"),
+    (re.compile(r"\bwith exam le\b"), "with example"),
+    (re.compile(r"(?m)^Theo\s*$"), "Theory"),
+    (re.compile(r"(?m)^l\.\s+"), "1. "),
+]
+
+
+def clean_ocr_text(text: str) -> str:
+    """Fix verified Windows OCR character confusions while keeping text faithful."""
+    out = text
+    for pattern, repl in _OCR_FIXES:
+        out = pattern.sub(repl, out)
+    return out
 
 _PS_OCR_SCRIPT = r"""
 param([string]$ManifestPath)
@@ -123,6 +144,6 @@ def ocr_pdf_pages(pdf_path: Path, page_indices: list[int], dpi: int = 400) -> di
                 elif current_idx is not None:
                     results[current_idx].append(raw_line)
 
-            return {idx: "\n".join(lines).strip() for idx, lines in results.items()}
+            return {idx: clean_ocr_text("\n".join(lines).strip()) for idx, lines in results.items()}
     finally:
         doc.close()
