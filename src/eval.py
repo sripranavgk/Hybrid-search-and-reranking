@@ -120,6 +120,7 @@ def build_retriever(
     bm25_weight: float | None = None,
     rrf_k: int = 60,
     candidates: int = 30,
+    rerank_candidates_n: int | None = None,
 ) -> tuple[RetrieverFn, dict[str, Any]]:
     """Construct a (query, top_k) -> ([(chunk, score), ...], zero_result) function."""
     if setup == "bm25":
@@ -171,7 +172,48 @@ def build_retriever(
             "embed_model": embed_model_name,
         }
 
-    raise ValueError(f"Unknown setup: {setup!r}. Supported: bm25, vector, hybrid")
+    if setup == "hybrid_rerank":
+        from sentence_transformers import CrossEncoder, SentenceTransformer
+
+        from src.config import RERANK_MODEL_NAME
+        from src.hybrid import rrf_fuse
+        from src.rerank import (
+            FIXED_BM25_WEIGHT,
+            load_selected_candidate_count,
+            rerank_candidates,
+        )
+
+        w_bm25 = FIXED_BM25_WEIGHT if bm25_weight is None else bm25_weight
+        cand_n = load_selected_candidate_count() if rerank_candidates_n is None else rerank_candidates_n
+        set_seed(SEED)
+        bm25_bundle = load_bm25_index(bm25_path)
+        collection = load_vector_collection(chroma_dir, collection_name)
+        embed_model = SentenceTransformer(embed_model_name)
+        cross_encoder = CrossEncoder(RERANK_MODEL_NAME)
+        seen_actual_counts: list[int] = []
+
+        def _hybrid_rerank(query: str, top_k: int) -> tuple[list[tuple[dict[str, Any], float]], bool]:
+            b_hits, _ = search_bm25(query, bm25_bundle, top_k=candidates)
+            v_hits = search_vector(query, collection, embed_model, top_k=candidates)
+            fused, zero = rrf_fuse(b_hits, v_hits, bm25_weight=w_bm25, rrf_k=rrf_k, top_k=cand_n)
+            seen_actual_counts.append(len(fused))
+            if zero:
+                return [], True
+            return rerank_candidates(query, fused, cross_encoder, top_k=top_k)
+
+        return _hybrid_rerank, {
+            "bm25_weight": w_bm25,
+            "vector_weight": round(1.0 - w_bm25, 1),
+            "rrf_k": rrf_k,
+            "fusion_depth_per_retriever": candidates,
+            "rerank_candidates": cand_n,
+            "return_k": 5,
+            "embed_model": embed_model_name,
+            "rerank_model": RERANK_MODEL_NAME,
+            "_actual_counts_ref": seen_actual_counts,
+        }
+
+    raise ValueError(f"Unknown setup: {setup!r}. Supported: bm25, vector, hybrid, hybrid_rerank")
 
 
 def evaluate_setup(
@@ -300,7 +342,7 @@ def print_summary(summary: dict[str, Any]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate a retrieval setup on dev/test split")
-    parser.add_argument("--setup", required=True, choices=["bm25", "vector", "hybrid"])
+    parser.add_argument("--setup", required=True, choices=["bm25", "vector", "hybrid", "hybrid_rerank"])
     parser.add_argument("--split", required=True, choices=["dev", "test"])
     parser.add_argument("--questions", type=Path, default=QUESTIONS_PATH)
     parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
@@ -310,6 +352,7 @@ def main() -> None:
     parser.add_argument("--bm25-weight", type=float, default=None)
     parser.add_argument("--rrf-k", type=int, default=60)
     parser.add_argument("--candidates", type=int, default=30)
+    parser.add_argument("--rerank-candidates", type=int, default=None)
     args = parser.parse_args()
 
     set_seed(SEED)
@@ -319,7 +362,9 @@ def main() -> None:
         bm25_weight=args.bm25_weight,
         rrf_k=args.rrf_k,
         candidates=args.candidates,
+        rerank_candidates_n=args.rerank_candidates,
     )
+    actual_counts_ref = meta.pop("_actual_counts_ref", None)
     summary, records = evaluate_setup(
         setup=args.setup,
         split=args.split,
@@ -330,6 +375,15 @@ def main() -> None:
         warmup=args.warmup,
         extra_meta=meta,
     )
+    if actual_counts_ref is not None:
+        from src.rerank import summarize_candidate_counts
+
+        # Drop warmup calls; keep 1 count per unique query (last repeat matches all repeats).
+        per_run = actual_counts_ref[args.warmup :]
+        per_query = per_run[:: args.repeats] if args.repeats > 0 else per_run
+        summary["actual_candidate_stats"] = summarize_candidate_counts(
+            per_query, meta["rerank_candidates"]
+        )
     summary_path, ranks_path = save_eval_outputs(
         args.setup, args.split, summary, records, results_dir=args.results_dir
     )
