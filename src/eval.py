@@ -117,6 +117,9 @@ def build_retriever(
     chroma_dir: Path = CHROMA_DIR,
     collection_name: str = COLLECTION_NAME,
     embed_model_name: str = EMBED_MODEL_NAME,
+    bm25_weight: float | None = None,
+    rrf_k: int = 60,
+    candidates: int = 30,
 ) -> tuple[RetrieverFn, dict[str, Any]]:
     """Construct a (query, top_k) -> ([(chunk, score), ...], zero_result) function."""
     if setup == "bm25":
@@ -144,7 +147,31 @@ def build_retriever(
             "embed_model": embed_model_name,
         }
 
-    raise ValueError(f"Unknown setup: {setup!r}. Supported: bm25, vector")
+    if setup == "hybrid":
+        from sentence_transformers import SentenceTransformer
+
+        from src.hybrid import load_selected_weight, rrf_fuse
+
+        w_bm25 = load_selected_weight() if bm25_weight is None else bm25_weight
+        set_seed(SEED)
+        bm25_bundle = load_bm25_index(bm25_path)
+        collection = load_vector_collection(chroma_dir, collection_name)
+        embed_model = SentenceTransformer(embed_model_name)
+
+        def _hybrid(query: str, top_k: int) -> tuple[list[tuple[dict[str, Any], float]], bool]:
+            b_hits, _ = search_bm25(query, bm25_bundle, top_k=candidates)
+            v_hits = search_vector(query, collection, embed_model, top_k=candidates)
+            return rrf_fuse(b_hits, v_hits, bm25_weight=w_bm25, rrf_k=rrf_k, top_k=top_k)
+
+        return _hybrid, {
+            "bm25_weight": w_bm25,
+            "vector_weight": round(1.0 - w_bm25, 1),
+            "rrf_k": rrf_k,
+            "candidates_per_retriever": candidates,
+            "embed_model": embed_model_name,
+        }
+
+    raise ValueError(f"Unknown setup: {setup!r}. Supported: bm25, vector, hybrid")
 
 
 def evaluate_setup(
@@ -273,18 +300,26 @@ def print_summary(summary: dict[str, Any]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate a retrieval setup on dev/test split")
-    parser.add_argument("--setup", required=True, choices=["bm25", "vector"])
+    parser.add_argument("--setup", required=True, choices=["bm25", "vector", "hybrid"])
     parser.add_argument("--split", required=True, choices=["dev", "test"])
     parser.add_argument("--questions", type=Path, default=QUESTIONS_PATH)
     parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     parser.add_argument("--top-k", type=int, default=10)
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--warmup", type=int, default=3)
+    parser.add_argument("--bm25-weight", type=float, default=None)
+    parser.add_argument("--rrf-k", type=int, default=60)
+    parser.add_argument("--candidates", type=int, default=30)
     args = parser.parse_args()
 
     set_seed(SEED)
     questions = load_jsonl(args.questions)
-    retriever, meta = build_retriever(args.setup)
+    retriever, meta = build_retriever(
+        args.setup,
+        bm25_weight=args.bm25_weight,
+        rrf_k=args.rrf_k,
+        candidates=args.candidates,
+    )
     summary, records = evaluate_setup(
         setup=args.setup,
         split=args.split,

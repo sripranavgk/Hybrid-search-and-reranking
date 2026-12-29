@@ -1,0 +1,50 @@
+{
+  "setup": "hybrid",
+  "split": "dev",
+  "timestamp_utc": "2026-12-29T05:59:48.752437+00:00",
+  "seed": 42,
+  "top_k": 10,
+  "repeats": 3,
+  "warmup": 3,
+  "num_timed_runs": 60,
+  "bm25_weight": 0.7,
+  "vector_weight": 0.3,
+  "rrf_k": 60,
+  "candidates_per_retriever": 30,
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "n": 20,
+  "hits_at_5": 19,
+  "recall_at_5": 0.95,
+  "mrr_at_10": 0.820833,
+  "zero_result_queries": 0,
+  "zero_result_rate": 0.0,
+  "latency_p50_ms": 43.308,
+  "latency_p95_ms": 57.457,
+  "latency_mean_ms": 45.683,
+  "by_type": {
+    "meaning": {
+      "n": 10,
+      "hits_at_5": 9,
+      "recall_at_5": 0.9,
+      "mrr_at_10": 0.716667,
+      "zero_result_queries": 0,
+      "zero_result_rate": 0.0
+    },
+    "exact": {
+      "n": 6,
+      "hits_at_5": 6,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.875,
+      "zero_result_queries": 0,
+      "zero_result_rate": 0.0
+    },
+    "rare": {
+      "n": 4,
+      "hits_at_5": 4,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "zero_result_queries": 0,
+      "zero_result_rate": 0.0
+    }
+  }
+}
