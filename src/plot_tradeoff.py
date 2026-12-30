@@ -45,11 +45,6 @@ def plot_tradeoff(
 
     fig, ax = plt.subplots(figsize=(8.6, 5.2), dpi=160)
 
-    # Connect methods in order of complexity with a subtle dashed line.
-    xs = [p["p95_ms"] for p in points]
-    ys = [p["recall_at_5"] for p in points]
-    ax.plot(xs, ys, linestyle="--", linewidth=1.2, color="#9ca3af", zorder=1)
-
     for p in points:
         ax.scatter(
             p["p95_ms"],
