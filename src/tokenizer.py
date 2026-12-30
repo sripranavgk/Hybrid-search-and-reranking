@@ -1,8 +1,4 @@
-"""Code-preserving BM25 tokenizer.
-
-Lowercases text and keeps alphanumeric codes (e.g. CS-301, 21AI71, 4.2(b),
-BAD714D, 22OB2.4) searchable both as whole tokens and as their constituent parts.
-"""
+"""BM25 tokenizer that keeps codes (e.g. CS-301, 21AI71, 4.2(b)) as whole tokens and parts."""
 
 from __future__ import annotations
 
@@ -28,8 +24,7 @@ def tokenize(text: str) -> list[str]:
         out.append(whole)
         seen = {whole}
 
-        # If token has trailing parenthesized suffixes like 4.2(b), also emit
-        # the stem before the first parenthesis (e.g. 4.2).
+        # Emit stem before '(' so queries like "4.2" match "4.2(b)".
         if "(" in whole:
             stem = whole.split("(", 1)[0].rstrip("-.:/_")
             if stem and stem not in seen:

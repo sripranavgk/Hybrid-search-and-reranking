@@ -24,7 +24,7 @@ _OCR_FIXES: list[tuple[re.Pattern[str], str]] = [
 
 
 def clean_ocr_text(text: str) -> str:
-    """Fix verified Windows OCR character confusions while keeping text faithful."""
+    """Fix verified Windows OCR l/I/1 and 0/. confusions."""
     out = text
     for pattern, repl in _OCR_FIXES:
         out = pattern.sub(repl, out)
@@ -81,10 +81,7 @@ foreach ($f in $Files) {
 
 
 def ocr_pdf_pages(pdf_path: Path, page_indices: list[int], dpi: int = 400) -> dict[int, str]:
-    """Render specified 0-based PDF pages and OCR them with Windows.Media.Ocr.
-
-    Returns a mapping from 0-based page index to extracted text.
-    """
+    """Render 0-based PDF pages and OCR them via Windows.Media.Ocr."""
     if not page_indices:
         return {}
 

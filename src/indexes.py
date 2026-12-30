@@ -26,7 +26,6 @@ from src.tokenizer import tokenize
 
 
 def load_chunks(chunks_path: Path = CHUNKS_PATH) -> list[dict[str, Any]]:
-    """Load chunks deterministically from data/chunks.jsonl."""
     chunks: list[dict[str, Any]] = []
     with open(chunks_path, "r", encoding="utf-8") as fh:
         for line in fh:
@@ -161,10 +160,7 @@ def load_vector_collection(
 def search_bm25(
     query: str, bm25_bundle: dict[str, Any], top_k: int = 10
 ) -> tuple[list[tuple[dict[str, Any], float]], bool]:
-    """Return (top_k [(chunk, score), ...], is_zero_result).
-
-    is_zero_result is True when no tokenized query term appears in any chunk.
-    """
+    """Return top_k BM25 hits and zero_result=True when no query token is in vocab."""
     q_tokens = tokenize(query)
     vocab: set[str] = bm25_bundle["vocab"]
     if not q_tokens or not any(tok in vocab for tok in q_tokens):
@@ -183,7 +179,6 @@ def search_vector(
     embed_model: SentenceTransformer,
     top_k: int = 10,
 ) -> list[tuple[dict[str, Any], float]]:
-    """Return top_k [(chunk, cosine_similarity), ...] from Chroma."""
     q_emb = embed_model.encode([query], normalize_embeddings=True, convert_to_numpy=True)
     res = collection.query(
         query_embeddings=q_emb.tolist(),

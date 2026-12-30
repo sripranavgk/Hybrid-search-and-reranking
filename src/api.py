@@ -1,9 +1,4 @@
-"""FastAPI service exposing GET /search?q=&mode=vector|bm25|hybrid|rerank.
-
-Models and indexes are loaded once at application startup (lifespan) and reused
-across requests. Retrieval delegates directly to src.indexes, src.hybrid, and
-src.rerank so API results match offline evaluation.
-"""
+"""FastAPI server exposing GET /search and GET /health."""
 
 from __future__ import annotations
 
@@ -12,7 +7,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 
 from src.config import (
     BM25_PATH,
@@ -50,7 +45,6 @@ class SearchState:
 
 
 def load_search_state() -> SearchState:
-    """Load BM25, Chroma, embedding model, reranker, and tuned dev parameters."""
     from sentence_transformers import CrossEncoder, SentenceTransformer
 
     set_seed(SEED)
@@ -76,7 +70,6 @@ def load_search_state() -> SearchState:
 def run_search(
     state: SearchState, query: str, mode: SearchMode, top_k: int = 5
 ) -> tuple[list[tuple[dict[str, Any], float]], bool]:
-    """Dispatch a search request using the shared retrieval functions."""
     if mode == "bm25":
         return search_bm25(query, state.bm25_bundle, top_k=top_k)
 
@@ -112,7 +105,6 @@ def run_search(
 
 
 def create_app(state_override: SearchState | None = None) -> FastAPI:
-    """Create FastAPI app; accepts optional state_override for unit tests."""
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -154,8 +146,6 @@ def create_app(state_override: SearchState | None = None) -> FastAPI:
         st: SearchState = request.app.state.search
         cleaned_q = q.strip()
         if not cleaned_q:
-            from fastapi import HTTPException
-
             raise HTTPException(status_code=422, detail="Query parameter 'q' must not be blank.")
 
         t0 = time.perf_counter()

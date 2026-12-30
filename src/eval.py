@@ -1,15 +1,4 @@
-"""Evaluate named retrieval setups over dev/test splits and save results/.
-
-Metrics reported:
-- recall@5: fraction of questions with >= 1 matching chunk in ranks 1..5
-- MRR@10: mean reciprocal rank of first matching chunk in ranks 1..10 (0 if missed)
-- p95 latency (ms): warmed up first, one query at a time, N repeats, incl. query embedding
-- zero-result queries: for BM25, no tokenized query term appears in any chunk;
-  for vector/hybrid/rerank, empty result list.
-
-A result counts as a hit iff it matches any entry in the question's `golds`:
-same doc, same subject code (null for scheme docs), and contains exact text span.
-"""
+"""Evaluate retrieval setups over dev/test splits and save metrics to results/."""
 
 from __future__ import annotations
 
@@ -29,6 +18,7 @@ from src.config import (
     EMBED_MODEL_NAME,
     QUESTIONS_PATH,
     RESULTS_DIR,
+    ROOT_DIR,
     SEED,
     set_seed,
 )
@@ -111,6 +101,13 @@ def compute_metrics(
     }
 
 
+def _display_path(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(ROOT_DIR).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def build_retriever(
     setup: str,
     bm25_path: Path = BM25_PATH,
@@ -129,7 +126,7 @@ def build_retriever(
         def _bm25(query: str, top_k: int) -> tuple[list[tuple[dict[str, Any], float]], bool]:
             return search_bm25(query, bm25_bundle, top_k=top_k)
 
-        return _bm25, {"bm25_path": str(bm25_path)}
+        return _bm25, {"bm25_path": _display_path(bm25_path)}
 
     if setup == "vector":
         from sentence_transformers import SentenceTransformer
@@ -143,7 +140,7 @@ def build_retriever(
             return hits, len(hits) == 0
 
         return _vector, {
-            "chroma_dir": str(chroma_dir),
+            "chroma_dir": _display_path(chroma_dir),
             "collection_name": collection_name,
             "embed_model": embed_model_name,
         }
@@ -231,7 +228,7 @@ def evaluate_setup(
     if not split_questions:
         raise ValueError(f"No questions found for split={split!r}")
 
-    # Warm up on first few queries (untimed).
+    # Warm up before timing so cold-start model/index overhead does not skew p95.
     warmup_queries = [q["question"] for q in split_questions[: max(0, warmup)]]
     for wq in warmup_queries:
         retriever(wq, top_k)

@@ -20,3 +20,11 @@ venv/
 # OS / editor artifacts
 .DS_Store
 Thumbs.db
+
+# Local workflow / review notes
+AGENTS.md
+PLAN.md
+questions_review.md
+*_plan.md
+scratch/
+tmp/

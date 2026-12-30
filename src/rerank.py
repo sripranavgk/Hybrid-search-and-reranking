@@ -1,10 +1,4 @@
-"""Local cross-encoder reranking over hybrid RRF candidates.
-
-Uses cross-encoder/ms-marco-MiniLM-L6-v2 on top of Phase 4's fixed RRF fusion
-(w_bm25=0.7, w_vec=0.3, rrf_k=60, top 30 from each retriever — never altered).
-Compares candidate counts (20, 30, 50) strictly on split="dev", reporting the
-actual available candidate count when fewer than requested exist.
-"""
+"""Local cross-encoder reranking over fixed 0.7/0.3 hybrid RRF candidates."""
 
 from __future__ import annotations
 
@@ -48,10 +42,7 @@ def rerank_candidates(
     cross_encoder: Any,
     top_k: int = 10,
 ) -> tuple[list[tuple[dict[str, Any], float]], bool]:
-    """Score (query, chunk_text) pairs with cross_encoder and return top_k sorted.
-
-    Returns (top_k [(chunk, rerank_score), ...], is_zero_result).
-    """
+    """Score (query, chunk_text) pairs and return top_k sorted by descending score."""
     if not candidates:
         return [], True
 
@@ -133,7 +124,7 @@ def run_dev_sweep(
     embed_model = SentenceTransformer(embed_model_name)
     cross_encoder = CrossEncoder(rerank_model_name)
 
-    # Record actual available fused candidate pool size (fusion_depth=30 from each retriever).
+    # Record actual pool sizes without changing fusion depth (30 per retriever).
     available_counts: list[int] = []
     for q in dev_questions:
         b_hits, _ = search_bm25(q["question"], bm25_bundle, top_k=fusion_depth)

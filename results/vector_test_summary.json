@@ -7,7 +7,7 @@
   "repeats": 3,
   "warmup": 3,
   "num_timed_runs": 90,
-  "chroma_dir": "C:\\Users\\gurum\\OneDrive\\Documents\\Hybrid_search\\indexes\\chroma",
+  "chroma_dir": "indexes/chroma",
   "collection_name": "syllabus_chunks",
   "embed_model": "BAAI/bge-small-en-v1.5",
   "n": 30,

@@ -1,11 +1,4 @@
-"""Hybrid search via weighted Reciprocal Rank Fusion (RRF).
-
-Combines top-N candidates from BM25 and Chroma vector search:
-    score(chunk) = sum(weight / (rrf_k + rank))   (1-indexed rank)
-
-Tuned strictly on split="dev"; selected weight is saved to
-results/hybrid_dev_grid.json and evaluated once on split="test".
-"""
+"""Hybrid search via weighted Reciprocal Rank Fusion (RRF)."""
 
 from __future__ import annotations
 
@@ -46,10 +39,7 @@ def rrf_fuse(
     rrf_k: int = DEFAULT_RRF_K,
     top_k: int = 10,
 ) -> tuple[list[tuple[dict[str, Any], float]], bool]:
-    """Fuse BM25 and vector ranked lists via weighted RRF.
-
-    Returns (top_k [(chunk, rrf_score), ...], is_zero_result).
-    """
+    """Fuse BM25 and vector rankings with weighted RRF (1-indexed ranks)."""
     if not (0.0 <= bm25_weight <= 1.0):
         raise ValueError(f"bm25_weight must be in [0, 1], got {bm25_weight}")
 
@@ -89,7 +79,6 @@ def select_best_weight(grid_rows: list[dict[str, Any]]) -> tuple[dict[str, Any],
 
 
 def load_selected_weight(grid_path: Path = GRID_PATH) -> float:
-    """Read selected_bm25_weight from saved dev grid JSON."""
     payload = json.loads(grid_path.read_text(encoding="utf-8"))
     return float(payload["selected_bm25_weight"])
 
@@ -128,7 +117,7 @@ def run_dev_grid(
     collection = load_vector_collection(chroma_dir, collection_name)
     embed_model = SentenceTransformer(embed_model_name)
 
-    # Pre-fetch top-N candidates from both retrievers once for exact weight comparison.
+    # Pre-fetch top-N candidates once so every weight compares the same pools.
     prefetched: list[tuple[dict[str, Any], list[tuple[dict[str, Any], float]], list[tuple[dict[str, Any], float]]]] = []
     for q in dev_questions:
         b_hits, _ = search_bm25(q["question"], bm25_bundle, top_k=candidates)

@@ -1,8 +1,4 @@
-"""Validate data/questions.jsonl against raw data/chunks.jsonl and emit questions_review.md.
-
-Never touches the BM25 or Chroma indexes. Duplicate detection compares chunks
-only within the same subject code (null for scheme documents).
-"""
+"""Validate data/questions.jsonl against raw data/chunks.jsonl."""
 
 from __future__ import annotations
 
@@ -177,7 +173,7 @@ def validate_questions(
         if len(gold_docs) > 1:
             multi_doc_count += 1
 
-        # Same-code duplicate check only (ignore other subjects completely).
+        # Compare duplicates strictly within the same subject code.
         checked_norms: set[tuple[str | None, str]] = set()
         for code, span in code_spans:
             if code is None:

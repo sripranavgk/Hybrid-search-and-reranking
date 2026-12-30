@@ -7,7 +7,7 @@
   "repeats": 3,
   "warmup": 3,
   "num_timed_runs": 60,
-  "bm25_path": "C:\\Users\\gurum\\OneDrive\\Documents\\Hybrid_search\\indexes\\bm25.pkl",
+  "bm25_path": "indexes/bm25.pkl",
   "n": 20,
   "hits_at_5": 18,
   "recall_at_5": 0.9,

@@ -1,11 +1,4 @@
-"""Build data/chunks.jsonl from all PDFs in data/.
-
-Extracts native text via PyMuPDF and falls back to local Windows OCR only for
-pages with no embedded text (e.g. vector-outlined PDFs like DSDV_Syllabus.pdf).
-Prefixes every syllabus chunk with its subject name and subject code so module
-chunks remain findable by code, and keeps every chunk within the embedding
-model's token limit.
-"""
+"""Build data/chunks.jsonl from PDFs in data/ (native text, OCR fallback if textless)."""
 
 from __future__ import annotations
 
@@ -102,7 +95,7 @@ def extract_subject_header(page_text: str) -> tuple[str | None, str | None]:
         if not _COURSE_CODE_LABEL_RE.search(line):
             continue
 
-        # 1. Extract code (may be on same line after label/colon or next lines).
+        # Code may sit on the same line as the label or several lines below in OCR table order.
         code: str | None = None
         after_label = _COURSE_CODE_LABEL_RE.split(line, maxsplit=1)[1].strip(" :-–—\t")
         if after_label:
@@ -123,7 +116,6 @@ def extract_subject_header(page_text: str) -> tuple[str | None, str | None]:
         if code is None:
             continue
 
-        # 2. Extract subject name from lines immediately before "Course Code".
         title_parts: list[str] = []
         for back in range(idx - 1, max(-1, idx - 10), -1):
             raw = lines[back]
@@ -136,13 +128,12 @@ def extract_subject_header(page_text: str) -> tuple[str | None, str | None]:
                 if title_parts:
                     break
                 continue
-            # Stop if we hit an obvious footer/boundary marker from a previous line.
+            # Stop at footer/header boundaries from preceding sections.
             if re.search(r"(?:syllabus|belagavi|cbcs|effective from)", cleaned, re.I):
                 if title_parts:
                     break
                 continue
             title_parts.append(cleaned)
-            # Most VTU subject titles are 1 line (occasionally 2 lines).
             if len(title_parts) >= 2:
                 break
 
@@ -189,7 +180,6 @@ def _split_long_block(
     tokenizer: Any, block: str, max_body_tokens: int, overlap_tokens: int
 ) -> list[str]:
     """Split a block exceeding max_body_tokens along lines, then token windows."""
-    # First try splitting by lines.
     lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
     if len(lines) > 1:
         pieces: list[str] = []
@@ -218,7 +208,7 @@ def _split_by_tokens(
 ) -> list[str]:
     """Deterministic sliding token window fallback for very long single lines."""
     token_ids = tokenizer.encode(text, add_special_tokens=False)
-    # Reserve space for [CLS]/[SEP] + small safety margin.
+    # Reserve room for [CLS]/[SEP] tokens.
     window = max(32, max_body_tokens - 4)
     step = max(16, window - min(overlap_tokens, window // 3))
     out: list[str] = []
@@ -246,7 +236,6 @@ def chunk_page_text(
     max_total = min(target_tokens, EMBED_MAX_TOKENS - 4)
     max_body = max(64, max_total - prefix_tokens)
 
-    # First expand any single block that exceeds max_body.
     raw_blocks = _split_text_blocks(page_text)
     blocks: list[str] = []
     for blk in raw_blocks:
@@ -266,7 +255,7 @@ def chunk_page_text(
 
     def _finalize(body: str) -> str:
         full = f"{prefix}{body}" if prefix else body
-        # Final hard guardrail against the model's exact 512-token limit.
+        # Hard guardrail against the embedding model's 512-token limit.
         if _token_len(tokenizer, full) > EMBED_MAX_TOKENS:
             allowed = max(32, EMBED_MAX_TOKENS - prefix_tokens - 2)
             ids = tokenizer.encode(body, add_special_tokens=False)[:allowed]
